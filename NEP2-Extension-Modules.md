@@ -1,6 +1,3 @@
-NEP2 Extension Modules
-======================
-
 Currently, adding a new standard library module to Neon involves
 integrating it into the existing source tree, and rebuilding everything from scratch.
 In addition, everything is statically linked into the Neon executor so this will inevitably produce conflicts
