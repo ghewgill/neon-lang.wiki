@@ -1,6 +1,3 @@
-NEP1 Conversion Operators
-=========================
-
 Currently, converting between representations involves a variety of ad hoc global functions:
 
 * `num`
