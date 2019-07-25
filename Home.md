@@ -7,3 +7,4 @@
 * [[NEP5 Sequence Operator]]
 * [[NEP6 Variable Argument List Functions]]
 * [[NEP7 First Class Functions]]
+* [[NEP8 Pattern Matching]]
