@@ -5,3 +5,4 @@ Neon Enhancement Proposals (NEP)
 * [[NEP3 Abbreviated Functions]]
 * [[NEP4 Objects]]
 * [[NEP5 Sequence Operator]]
+* [[NEP6 Variable Argument List Functions]]
