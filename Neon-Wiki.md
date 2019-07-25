@@ -4,3 +4,4 @@ Neon Enhancement Proposals (NEP)
 * [[NEP2 Extension Modules]]
 * [[NEP3 Abbreviated Functions]]
 * [[NEP4 Objects]]
+* [[NEP5 Sequence Operator]]
