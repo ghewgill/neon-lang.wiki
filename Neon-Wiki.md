@@ -6,3 +6,4 @@ Neon Enhancement Proposals (NEP)
 * [[NEP4 Objects]]
 * [[NEP5 Sequence Operator]]
 * [[NEP6 Variable Argument List Functions]]
+* [[NEP7 First Class Functions]]
