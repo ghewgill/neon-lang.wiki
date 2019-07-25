@@ -3,3 +3,4 @@ Neon Enhancement Proposals (NEP)
 * [[NEP1 Conversion Operators]]
 * [[NEP2 Extension Modules]]
 * [[NEP3 Abbreviated Functions]]
+* [[NEP4 Objects]]
