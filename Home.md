@@ -8,3 +8,4 @@
 * [[NEP6 Variable Argument List Functions]]
 * [[NEP7 First Class Functions]]
 * [[NEP8 Pattern Matching]]
+* [[NEP9 Base literal number syntax]]
