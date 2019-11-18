@@ -29,4 +29,4 @@ In order to provide conversions to and from numbers written in different bases, 
     EXPORT FUNCTION toOctal(value: Number): String
     EXPORT FUNCTION toHex(value: Number): String
 
-The `0#bb#dddd` syntax will be removed. The replacement would be `base.from(bb, nnnn)`.
+The `0#bb#dddd` syntax will be removed. The replacement would be `base.from(bb, "dddd")`.
