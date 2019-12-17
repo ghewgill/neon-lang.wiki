@@ -11,3 +11,4 @@
 * [[NEP9 Base literal number syntax]]
 * [[NEP10 Comment character]]
 * [[NEP11 Optional Imports]]
+* [[NEP12 Extension Module Submodules]]
