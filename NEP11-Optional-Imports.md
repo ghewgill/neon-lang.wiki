@@ -8,7 +8,7 @@ Sometimes it is useful to write a program that has module dependencies that may 
 
 This extends the syntax of the `IMPORT` declaration so it may have an `OPTIONAL` clause:
 
-    IMPORT OPTIONAL win32
+    IMPORT OPTIONAL opt
 
 The exact behaviour depends on whether the module is available at compile time, and at execution time.
 
@@ -20,12 +20,22 @@ This case has no change to the case where the module is imported without `OPTION
 
 In this case the compiler knows the contents of the module and can complete the compilation normally.
 
-The `runtime` module has a function called `moduleAvailable`:
+At runtime, a special form of the `IF` statement allows testing of module presence:
 
-    DECLARE FUNCTION moduleAvailable(module: String): Boolean
+    IF IMPORTED opt THEN
+        # ... use module "opt"
+    END IF
 
-which code can use to determine whether a given module is available and whether a call to it may succeed.
+All references to an optional module `opt` must be within an `IF IMPORTED opt` block.
 
 ### Case 2: Module not available at compile time
 
-This case presents a problem for the compiler, since it cannot complete the analyzer phase without knowing the declarations of the functions it would call, even if they would not be called at runtime.
+Because all references to an optional module `opt` must be within an `IF IMPORTED opt` block, the compiler can skip over blocks if the module `opt` is not available at compile time.
+
+## Errors
+
+The following error is possible:
+
+* Referencing an optional module `opt` outside an `IF IMPORTED opt` block.
+
+It is not an error to use the `IF IMPORTED` construct with a non-optional import.
