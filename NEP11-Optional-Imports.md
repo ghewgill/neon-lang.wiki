@@ -34,8 +34,9 @@ Because all references to an optional module `opt` must be within an `IF IMPORTE
 
 ## Errors
 
-The following error is possible:
+The following errors are possible:
 
+* Using `IF IMPORTED` with a name that is not a module.
 * Referencing an optional module `opt` outside an `IF IMPORTED opt` block.
 
 It is not an error to use the `IF IMPORTED` construct with a non-optional import.
