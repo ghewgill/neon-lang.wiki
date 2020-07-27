@@ -2,6 +2,7 @@
 
 ## Active:
 
+* [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
 * [[NEP8 Pattern Matching]]
 * [[NEP7 First Class Functions]]
