@@ -24,8 +24,9 @@ The module registry repository will be a single directory full of `.yaml` files,
     fltk.yaml
     http.yaml
     regex.yaml
+    widget.yaml
 
-Each file is named after the name of the module it represents, with a `.yaml` extension. The YAML file will contain metadata about the module, for example:
+Each file is named after the name of the module it represents, with a `.yaml` extension. The YAML file will contain metadata about the module, for example in `widget.yaml`:
 
     name: widget
     version: 1.0.1
