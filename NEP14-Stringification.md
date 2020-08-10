@@ -33,6 +33,8 @@ The `.toString()` method, for each type, will return:
 | Array | Literal array with *quoted* strings | `["foo", "bar"]` |
 | Dictionary | Literal dictionary with *quoted* keys and string values | `{"name": "foo", "value": 5}` |
 | `RECORD` | Literal record form | `Item(name WITH "foo", value WITH 5)` |
+| `POINTER` | Pointer with literal class form | `0x12345678->Item(name WITH "foo", value WITH 5)` |
+| `Object` | Result of `.toString()` call on object | dependent on object |
 
 String interpolation will always call `.toString()` on the interpolated value.
 
