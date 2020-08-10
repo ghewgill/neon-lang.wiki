@@ -44,5 +44,7 @@ A new function `string.quote()` will quote a given string in a form that would b
     > print(string.quote(s))
     "hello"
     > s := s + string.fromCodePoint(34) + "world"
+    > print(s)
+    hello"world
     > print(string.quote(s))
     "hello\"world"
