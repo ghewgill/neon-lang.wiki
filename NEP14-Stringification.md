@@ -39,6 +39,8 @@ String interpolation will always call `.toString()` on the interpolated value.
 A new function `string.quote()` will quote a given string in a form that would be acceptable in source code:
 
     VAR s: String := "hello"
+    > print(s)
+    hello
     > print(string.quote(s))
     "hello"
     > s := s + string.fromCodePoint(34) + "world"
