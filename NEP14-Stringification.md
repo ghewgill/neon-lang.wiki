@@ -29,7 +29,7 @@ The `.toString()` method, for each type, will return:
 | Number | String representation of number | `1.234`|
 | String | The same string | `hello` |
 | Bytes | Hex notation | `HEXBYTES "01 02 03"` |
-| `ENUM` | Qualified enum name | `Colour.red` |
+| `ENUM` | Enum item name | `red` |
 | Array | Literal array with *quoted* strings | `["foo", "bar"]` |
 | Dictionary | Literal dictionary with *quoted* keys and string values | `{"name": "foo", "value": 5}` |
 | `RECORD` | Literal record form | `Item(name WITH "foo", value WITH 5)` |
