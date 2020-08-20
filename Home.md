@@ -2,7 +2,6 @@
 
 ## Active:
 
-* [[NEP15 TESTCASE statement]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
@@ -12,6 +11,7 @@
 
 ## Done:
 
+* [[NEP15 TESTCASE statement]]
 * [[NEP11 Optional Imports]]
 * [[NEP10 Comment character]]
 * [[NEP9 Base literal number syntax]]
