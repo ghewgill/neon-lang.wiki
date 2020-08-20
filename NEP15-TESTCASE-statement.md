@@ -17,6 +17,8 @@ The `TESTCASE` statement works similarly to `ASSERT` except it can take an optio
 
 where the `[]` indicates an optional clause. When the `EXCEPT` clause is not present, the `expression` must be convertible to type `Boolean`. However, when the `EXCEPT` clause is present, then the `expression` may be of any type (including no type at all, such as a call to a function that does not return a value).
 
+The `TESTCASE` statement always executes and cannot be "turned off".
+
 # Examples
 
 A simple case:
