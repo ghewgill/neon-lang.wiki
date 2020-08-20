@@ -19,6 +19,8 @@ where the `[]` indicates an optional clause. When the `EXCEPT` clause is not pre
 
 The `TESTCASE` statement always executes and cannot be "turned off".
 
+When a `TESTCASE` fails, an informative message is printed to standard error, and the program immediately exits with exit code 1. This allows direct integration with any existing test framework.
+
 # Examples
 
 A simple case:
