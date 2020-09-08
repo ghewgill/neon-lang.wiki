@@ -47,3 +47,5 @@ Some subjective advantages are:
 * Easy to type without having to use shift key.
 
 One disadvantage is we would have to reintroduce the grammar special case that allows the `#!` shebang at the start of the file, but this is minor.
+
+As part of this proposal, multiline comments would be eliminated. They are not extensively used, and any situations where they are used can be reformatted to a sequence of single line comments. Modern editors know how to automatically supply a single-line comment leadin sequence to make editing large comment blocks easier.
