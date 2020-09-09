@@ -8,8 +8,8 @@ The (single-line) comment character was originally `%`. [[NEP10 Comment characte
 
 This proposal has two parts:
 
-* Change the comment character to `--`
-* Eliminate multiline block comments
+* Change the single comment character to `--`
+* Change the multiline comment characters to `/*` and `*/`
 
 The `--` comment style is used by venerable languages such as Ada, Eiffel, Haskell, Lua, SQL, and VHDL. It would look like this in Neon code:
 
@@ -37,15 +37,13 @@ The `--` comment style is used by venerable languages such as Ada, Eiffel, Haske
         END IF
     END FOR
 
-Comments styles are by nature mostly subjective, but this style does have one objective advantage:
+Comment styles are by nature mostly subjective, but this style does have one objective advantage:
 
-* Consistency with embedded SQL (which also uses `--`).
+* Consistency with embedded SQL (which also uses `--` and `/* */`).
 
 Some subjective advantages are:
 
 * Clean visual style.
-* Easy to type without having to use shift key.
+* Easy to type single line comments without having to use shift key.
 
 One disadvantage is we would have to reintroduce the grammar special case that allows the `#!` shebang at the start of the file, but this is minor.
-
-As part of this proposal, multiline comments would be eliminated. They are not extensively used, and any situations where they are used can be reformatted to a sequence of single line comments. Modern editors know how to automatically supply a single-line comment leadin sequence to make editing large comment blocks easier.
