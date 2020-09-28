@@ -2,6 +2,7 @@
 
 ## Active:
 
+* [[NEP17 Type Inference]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
