@@ -2,7 +2,6 @@
 
 ## Active:
 
-* [[NEP17 Type Inference]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
@@ -12,6 +11,7 @@
 
 ## Done:
 
+* [[NEP17 Type Inference]]
 * [[NEP16 Comment character]]
 * [[NEP15 TESTCASE statement]]
 * [[NEP11 Optional Imports]]
