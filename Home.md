@@ -3,7 +3,6 @@
 ## Active:
 
 * [[NEP19 Enumeration Data Values]]
-* [[NEP18 Exception Information]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
@@ -13,6 +12,7 @@
 
 ## Done:
 
+* [[NEP18 Exception Information]]
 * [[NEP17 Type Inference]]
 * [[NEP16 Comment character]]
 * [[NEP15 TESTCASE statement]]
