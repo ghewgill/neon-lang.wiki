@@ -81,3 +81,44 @@ Access to the type-specific data (`car.passenger` in this case) would be checked
 
     LET bed := RailroadCar.flatbed(length WITH 40, container_mounts WITH TRUE)
 
+## Method calls
+
+Method calls on an enumeration variable can be mapped to a corresponding method call on each enumeration type. Another example might help illustrate this case:
+
+    TYPE Cat IS RECORD
+        -- attributes
+    END RECORD
+
+    FUNCTION Cat.speak()
+        print("meow")
+    END FUNCTION
+
+    TYPE Dog IS RECORD
+        -- attributes
+    END RECORD
+
+    FUNCTION Dog.speak()
+        print("woof")
+    END FUNCTION
+
+    TYPE Parrot IS RECORD
+        -- attributes
+    END TYPE
+
+    FUNCTION Parrot.speak()
+        print("hello")
+    END FUNCTION
+
+    TYPE Animal IS ENUM
+        cat: Cat
+        dog: Dog
+        parrot: Parrot
+    END ENUM
+
+With all the above declarations, an animal can be used like:
+
+    > VAR pet := Animal.dog
+    > pet.speak()
+    woof
+
+This is a type of polymorphism, where the runtime value of `pet` determines which type method is called when `pet.speak()` is invoked.
