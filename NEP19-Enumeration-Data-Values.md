@@ -121,4 +121,4 @@ With all the above declarations, an animal can be used like:
     > pet.speak()
     woof
 
-This is a type of polymorphism, where the runtime value of `pet` determines which type method is called when `pet.speak()` is invoked.
+This is a type of polymorphism, where the runtime value of `pet` determines which type method is called when `pet.speak()` is invoked. This can be useful in many cases where the number of kinds of types is known in advance.
