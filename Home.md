@@ -2,6 +2,7 @@
 
 ## Active:
 
+* [[NEP20 Indexing Exceptions]]
 * [[NEP19 Enumeration Data Values]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
