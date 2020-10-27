@@ -1,4 +1,4 @@
-This proposal eliminates most or all uses of `StringIndexException` and `BytesIndexException`.
+This proposal eliminates most uses of `StringIndexException` and `BytesIndexException`, and makes indexing behaviour consistent across types.
 
 ## Motivation
 
@@ -16,10 +16,11 @@ These sorts of boundary conditions where a `StringIndexException` is raised are 
 
 ## Proposal
 
-It is proposed that the `StringIndexException` be effectively eliminated, and cases where `StringIndexException` were raised would instead either:
+For the `String`, `Bytes`, and `Array` types, the following rules will hold:
 
-* Return as much of the string as possible, or
-* Return an empty string
+* Non-integer indexes raise an exception.
+* Indexing a single specific element causes a bounds check against the bounds of the container, raising an exception when out of bounds.
+* Indexing a *range* (`[first TO last]`) returns as much of the elements of the container as the range requests, with no exceptions for out of bounds access.
 
 So from the example above:
 
@@ -27,6 +28,6 @@ So from the example above:
     TESTCASE s[0 TO 3] = "abc" -- Four characters requested, but only three available
 
     TESTCASE s[2 TO 2] = "c"
-    TESTCASE s[3 TO 2] = "" -- Indexes endpoints do not form a valid index range
+    TESTCASE s[3 TO 2] = "" -- Index endpoints do not form a valid index range
 
-Similarly, indexing a string like `s[4]` where the index is beyond the range of valid characters in the string, would return an empty string instead of raising an exception.
+Similarly, indexing a string like `s[4]` where the index is beyond the range of valid characters in the string, would raise an exception.
