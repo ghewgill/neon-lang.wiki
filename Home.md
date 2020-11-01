@@ -2,6 +2,7 @@
 
 ## Active:
 
+* [[NEP21 Network library change]]
 * [[NEP19 Enumeration Data Values]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
