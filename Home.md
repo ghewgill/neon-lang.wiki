@@ -2,7 +2,6 @@
 
 ## Active:
 
-* [[NEP21 Network library change]]
 * [[NEP19 Enumeration Data Values]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
@@ -13,6 +12,7 @@
 
 ## Done:
 
+* [[NEP21 Network library change]]
 * [[NEP20 Indexing Exceptions]]
 * [[NEP18 Exception Information]]
 * [[NEP17 Type Inference]]
