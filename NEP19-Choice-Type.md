@@ -1,4 +1,4 @@
-This proposal introduces an `OPTION` type declaration to allow declaration of a type that can be one of a set of alternatives.
+This proposal introduces a `CHOICE` type declaration to allow declaration of a type that can be one of a set of alternatives.
 
 ## Motivation
 
@@ -31,15 +31,15 @@ Different kinds of cars have different attributes. It does not make sense to tal
 
 ## Proposal
 
-The `OPTION` type declaration will be introduced to allow a type that can be one of a number of alternative types:
+The `CHOICE` type declaration will be introduced to allow a type that can be one of a number of alternative types:
 
-    TYPE RailroadCar IS OPTION
+    TYPE RailroadCar IS CHOICE
         engine: EngineCar
         passenger: PassengerCar
         boxcar: BoxCar
         tanker: TankerCar
         flatbed: FlatbedCar
-    END OPTION
+    END CHOICE
 
 The types used above might be declared as:
 
@@ -67,7 +67,7 @@ The types used above might be declared as:
         container_mounts: Boolean
     END RECORD
 
-This separates the car-specific attributes into their own record types. Declaring a variable of the option type is the same as usual:
+This separates the car-specific attributes into their own record types. Declaring a variable of the choice type is the same as usual:
 
     VAR car: RailroadCar
 
@@ -83,12 +83,12 @@ Access to the type-specific data (`car.passenger` in this case) would be checked
 
 ## Extracting Members
 
-A common use of this kind of option type is as a "result" variable for a function. For example:
+A common use of this kind of choice type is as a "result" variable for a function. For example:
 
-    TYPE FindResult IS OPTION
+    TYPE FindResult IS CHOICE
         notfound
         index: Number
-    END OPTION
+    END CHOICE
 
     FUNCTION find(s: String, target: String): FindResult
 
@@ -101,11 +101,11 @@ With the above declaration, the result of the `find` function can be either `Fin
         print("not found")
     END IF
 
-There is also an expression form that allows a default value if the option type is not as expected:
+There is also an expression form that allows a default value if the choice type is not as expected:
 
     LET i := (IF r = FindResult.index THEN r.index ELSE -1)
 
-The `CASE` statement can handle an option type:
+The `CASE` statement can handle a choice type:
 
     CASE r
         WHEN FindResult.notfound DO
@@ -118,7 +118,7 @@ When using the `CASE` form, the compiler will check that all alternative types h
 
 ## Method calls
 
-Method calls on an option variable can be mapped to a corresponding method call on each alternative type. Another example might help illustrate this case:
+Method calls on a choice value can be mapped to a corresponding method call on each alternative type. Another example might help illustrate this case:
 
     TYPE Cat IS RECORD
         -- attributes
@@ -144,11 +144,11 @@ Method calls on an option variable can be mapped to a corresponding method call 
         print("hello")
     END FUNCTION
 
-    TYPE Animal IS OPTION
+    TYPE Animal IS CHOICE
         cat: Cat
         dog: Dog
         parrot: Parrot
-    END OPTION
+    END CHOICE
 
 With all the above declarations, an animal can be used like:
 
@@ -156,4 +156,4 @@ With all the above declarations, an animal can be used like:
     > pet.speak()
     woof
 
-This is a type of polymorphism, where the runtime value of `pet` determines which type method is called when `pet.speak()` is invoked. This can be useful in many cases where the number of kinds of types is known in advance. The compiler will check that each type declared in the option type `Animal` has a method call of the correct name.
+This is a type of polymorphism, where the runtime value of `pet` determines which type method is called when `pet.speak()` is invoked. This can be useful in many cases where the number of kinds of types is known in advance. The compiler will check that each type declared in the choice type `Animal` has a method call of the correct name.
