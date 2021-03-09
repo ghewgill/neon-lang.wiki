@@ -2,7 +2,7 @@
 
 ## Active:
 
-* [[NEP19 Enumeration Data Values]]
+* [[NEP19 Option Type]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
