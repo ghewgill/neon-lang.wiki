@@ -1,4 +1,4 @@
-This proposal extends the `ENUM` type declaration to allow enumeration values to have associated data.
+This proposal introduces an `OPTION` type declaration to allow declaration of a type that can be one of a set of alternatives.
 
 ## Motivation
 
@@ -31,15 +31,15 @@ Different kinds of cars have different attributes. It does not make sense to tal
 
 ## Proposal
 
-The `ENUM` type declaration will be able to have an associated type after a colon (the type is not necessarily a record type, but is in each of these cases):
+The `OPTION` type declaration will be introduced to allow a type that can be one of a number of alternative types:
 
-    TYPE RailroadCar IS ENUM
+    TYPE RailroadCar IS OPTION
         engine: EngineCar
         passenger: PassengerCar
         boxcar: BoxCar
         tanker: TankerCar
         flatbed: FlatbedCar
-    END ENUM
+    END OPTION
 
 The types used above might be declared as:
 
@@ -67,7 +67,7 @@ The types used above might be declared as:
         container_mounts: Boolean
     END RECORD
 
-This separates the car-specific attributes into their own record types. Declaring a variable of the enum type is the same as before:
+This separates the car-specific attributes into their own record types. Declaring a variable of the option type is the same as usual:
 
     VAR car: RailroadCar
 
@@ -81,9 +81,44 @@ Access to the type-specific data (`car.passenger` in this case) would be checked
 
     LET bed := RailroadCar.flatbed(length WITH 40, container_mounts WITH TRUE)
 
+## Extracting Members
+
+A common use of this kind of option type is as a "result" variable for a function. For example:
+
+    TYPE FindResult IS OPTION
+        notfound
+        index: Number
+    END OPTION
+
+    FUNCTION find(s: String, target: String): FindResult
+
+With the above declaration, the result of the `find` function can be either `FindResult.notfound`, or `FindResult.index` with an associated `Number`. This must be checked before accessing the index:
+
+    LET r := find("foobar", "bar")
+    IF r = FindResult.index THEN
+        print(r.index)
+    ELSE
+        print("not found")
+    END IF
+
+There is also an expression form that allows a default value if the option type is not as expected:
+
+    LET i := (IF r = FindResult.index THEN r.index ELSE -1)
+
+The `CASE` statement can handle an option type:
+
+    CASE r
+        WHEN FindResult.notfound DO
+            print("not found")
+        WHEN FindResult.index DO
+            print(r.index)
+    END CASE
+
+When using the `CASE` form, the compiler will check that all alternative types have been handled, if there is no `WHEN OTHERS` clause.
+
 ## Method calls
 
-Method calls on an enumeration variable can be mapped to a corresponding method call on each enumeration type. Another example might help illustrate this case:
+Method calls on an option variable can be mapped to a corresponding method call on each alternative type. Another example might help illustrate this case:
 
     TYPE Cat IS RECORD
         -- attributes
@@ -109,11 +144,11 @@ Method calls on an enumeration variable can be mapped to a corresponding method 
         print("hello")
     END FUNCTION
 
-    TYPE Animal IS ENUM
+    TYPE Animal IS OPTION
         cat: Cat
         dog: Dog
         parrot: Parrot
-    END ENUM
+    END OPTION
 
 With all the above declarations, an animal can be used like:
 
@@ -121,4 +156,4 @@ With all the above declarations, an animal can be used like:
     > pet.speak()
     woof
 
-This is a type of polymorphism, where the runtime value of `pet` determines which type method is called when `pet.speak()` is invoked. This can be useful in many cases where the number of kinds of types is known in advance. The compiler will check that each type declared in the enum type `Animal` has a method call of the correct name.
+This is a type of polymorphism, where the runtime value of `pet` determines which type method is called when `pet.speak()` is invoked. This can be useful in many cases where the number of kinds of types is known in advance. The compiler will check that each type declared in the option type `Animal` has a method call of the correct name.
