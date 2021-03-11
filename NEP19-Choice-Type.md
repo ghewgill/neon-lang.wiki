@@ -95,7 +95,7 @@ A common use of this kind of choice type is as a "result" variable for a functio
 With the above declaration, the result of the `find` function can be either `FindResult.notfound`, or `FindResult.index` with an associated `Number`. This must be checked before accessing the index:
 
     LET r := find("foobar", "bar")
-    IF r = FindResult.index THEN
+    IF r ISA FindResult.index THEN
         print(r.index)
     ELSE
         print("not found")
@@ -103,14 +103,14 @@ With the above declaration, the result of the `find` function can be either `Fin
 
 There is also an expression form that allows a default value if the choice type is not as expected:
 
-    LET i := (IF r = FindResult.index THEN r.index ELSE -1)
+    LET i := (IF r ISA FindResult.index THEN r.index ELSE -1)
 
 The `CASE` statement can handle a choice type:
 
     CASE r
-        WHEN FindResult.notfound DO
+        WHEN ISA FindResult.notfound DO
             print("not found")
-        WHEN FindResult.index DO
+        WHEN ISA FindResult.index DO
             print(r.index)
     END CASE
 
