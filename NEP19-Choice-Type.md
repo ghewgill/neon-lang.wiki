@@ -124,7 +124,7 @@ Method calls on a choice value can be mapped to a corresponding method call on e
         -- attributes
     END RECORD
 
-    FUNCTION Cat.speak()
+    FUNCTION Cat.speak(self: Cat)
         print("meow")
     END FUNCTION
 
@@ -132,15 +132,15 @@ Method calls on a choice value can be mapped to a corresponding method call on e
         -- attributes
     END RECORD
 
-    FUNCTION Dog.speak()
+    FUNCTION Dog.speak(self: Dog)
         print("woof")
     END FUNCTION
 
     TYPE Parrot IS RECORD
         -- attributes
-    END TYPE
+    END RECORD
 
-    FUNCTION Parrot.speak()
+    FUNCTION Parrot.speak(self: Parrot)
         print("hello")
     END FUNCTION
 
