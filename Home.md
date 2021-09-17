@@ -2,7 +2,6 @@
 
 ## Active:
 
-* [[NEP19 Choice Type]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
@@ -14,6 +13,7 @@
 
 * [[NEP21 Network library change]]
 * [[NEP20 Indexing Exceptions]]
+* [[NEP19 Choice Type]]
 * [[NEP18 Exception Information]]
 * [[NEP17 Type Inference]]
 * [[NEP16 Comment character]]
