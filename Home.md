@@ -2,6 +2,7 @@
 
 ## Active:
 
+* [[NEP23 Panic statement]]
 * [[NEP22 Debug Statement]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
