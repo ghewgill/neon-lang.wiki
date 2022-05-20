@@ -2,7 +2,6 @@
 
 ## Active:
 
-* [[NEP22 Debug Statement]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
@@ -13,6 +12,7 @@
 ## Done:
 
 * [[NEP23 Panic statement]]
+* [[NEP22 Debug Statement]]
 * [[NEP21 Network library change]]
 * [[NEP20 Indexing Exceptions]]
 * [[NEP19 Choice Type]]
