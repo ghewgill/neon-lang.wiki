@@ -29,9 +29,14 @@ Given an value of an enumeration type, the `.value()` method can be used to obta
     VAR c := Command.response
     TESTCASE c.value() = 2
 
-The value can also be obtained directly:
+The `.name()` method can get the name:
+
+    TESTCASE c.name() = "response"
+
+The value and name can also be obtained directly:
 
     TESTCASE Command.response.value() = 2
+    TESTCASE Command.response.name() = "response"
 
 Given a numeric value, a new enumeration value may be created in the following way:
 
