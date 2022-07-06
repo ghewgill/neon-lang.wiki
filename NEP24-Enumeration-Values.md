@@ -48,4 +48,7 @@ Additionally, values may be created from a name:
     c := Command(name WITH "query")
     TESTCASE c = Command.query
 
-In the last two cases, attempting to create an enumeration value with a `value` or `name` that does not exist causes a runtime panic error.
+In the last two cases, attempting to create an enumeration value with a `value` or `name` that does not exist causes a runtime panic error. This can be avoided by providing a default:
+
+    TESTCASE Command(value WITH 5, default WITH Command.query) = Command.query
+    TESTCASE Command(name WITH "xyz", default WITH Command.response) = Command.response
