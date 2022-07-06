@@ -2,7 +2,6 @@
 
 ## Active:
 
-* [[NEP24 Enumeration Values]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
@@ -12,6 +11,7 @@
 
 ## Done:
 
+* [[NEP24 Enumeration Values]]
 * [[NEP23 Panic statement]]
 * [[NEP22 Debug Statement]]
 * [[NEP21 Network library change]]
