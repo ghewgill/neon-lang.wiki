@@ -2,6 +2,7 @@
 
 ## Active:
 
+* [[NEP25 Arithmetic Expression Parentheses]]
 * [[NEP14 Stringification]]
 * [[NEP13 Module Registry]]
 * [[NEP12 Extension Module Submodules]]
