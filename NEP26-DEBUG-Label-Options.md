@@ -15,7 +15,7 @@ The `DEBUG` statement accepts an optional identifier with a special syntax:
 
     DEBUG <tag:level> expr
 
-where `tag` is an identifier, and `level` is an integer greater than or equal to 1.
+where `tag` is an identifier, and `level` is a literal integer greater than or equal to 1.
 (The angle brackets are chosen because an expression cannot start with a `<`.)
 For example:
 
@@ -36,3 +36,7 @@ Specifying a debug level might look like:
 More than one debug level may be specified:
 
     neon -d=proc:2 -d=bar:1 test.neon
+
+For runtime modification of debug flags, a new function in the `debugger` module is added:
+
+    FUNCTION setLevel(tag: String, level: Number)
